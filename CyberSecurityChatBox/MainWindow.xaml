@@ -1,0 +1,101 @@
+﻿<Window x:Class="CybersecurityChatbot.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Cybersecurity Chatbot" Height="600" Width="800"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <TextBlock Grid.Row="0" Text="🔐 CyberGuard Assistant" FontSize="24" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,10"/>
+
+        <!-- Tab Control -->
+        <TabControl Grid.Row="1">
+            <!-- CHAT TAB -->
+            <TabItem Header="💬 Chat">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <ListBox x:Name="lstChatMessages" Grid.Row="0" Margin="0,0,0,5"/>
+                    <!-- Fixed input area -->
+                    <Grid Grid.Row="1" Margin="0,5,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="txtChatInput" Grid.Column="0" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                        <Button x:Name="btnSend" Grid.Column="1" Content="Send" Click="BtnSend_Click" Width="80"/>
+                    </Grid>
+                </Grid>
+            </TabItem>
+
+            <!-- TASK TAB -->
+            <TabItem Header="📋 Tasks">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,5">
+                        <TextBox x:Name="txtTaskTitle" Width="150" Margin="0,0,5,0" Text="Title"/>
+                        <TextBox x:Name="txtTaskDesc" Width="200" Margin="0,0,5,0" Text="Description"/>
+                        <TextBox x:Name="txtReminder" Width="150" Margin="0,0,5,0" Text="Reminder (e.g. tomorrow)"/>
+                        <Button x:Name="btnAddTask" Content="Add" Click="BtnAddTask_Click"/>
+                    </StackPanel>
+                    <ListBox x:Name="lstTasks" Grid.Row="1" Height="150" Margin="0,5,0,5" DisplayMemberPath="Title"/>
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,5,0,0">
+                        <Button x:Name="btnMarkComplete" Content="Mark Complete" Click="BtnMarkComplete_Click" Margin="0,0,5,0"/>
+                        <Button x:Name="btnDeleteTask" Content="Delete" Click="BtnDeleteTask_Click"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <!-- QUIZ TAB -->
+            <TabItem Header="🧠 Quiz">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock x:Name="txtQuestion" Grid.Row="0" FontSize="16" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                    <ItemsControl x:Name="optionsPanel" Grid.Row="1" Margin="0,0,0,10">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <RadioButton Content="{Binding}" GroupName="QuizOptions" Checked="Option_Checked" Margin="0,2"/>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <StackPanel Grid.Row="2" Orientation="Horizontal">
+                        <Button x:Name="btnSubmitQuiz" Content="Submit" Click="BtnSubmitQuiz_Click" Margin="0,0,5,0"/>
+                        <Button x:Name="btnNextQuiz" Content="Next" Click="BtnNextQuiz_Click" Visibility="Collapsed"/>
+                        <Button x:Name="btnRestartQuiz" Content="Restart" Click="BtnRestartQuiz_Click" Margin="10,0,0,0"/>
+                    </StackPanel>
+                    <TextBlock x:Name="txtFeedback" Grid.Row="3" Foreground="Blue" Margin="0,10,0,5"/>
+                    <TextBlock x:Name="txtScore" Grid.Row="4" FontWeight="Bold"/>
+                </Grid>
+            </TabItem>
+
+            <!-- LOG TAB -->
+            <TabItem Header="📜 Log">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <ListBox x:Name="lstLogs" Grid.Row="0" Margin="0,0,0,5"/>
+                    <Button x:Name="btnShowMore" Grid.Row="1" Content="Show All Logs" Click="BtnShowMore_Click" HorizontalAlignment="Left"/>
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>
